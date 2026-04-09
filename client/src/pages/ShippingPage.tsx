@@ -262,7 +262,22 @@ function buildAlsendoXlsx(orders: ParsedOrder[], sender: SenderSettings, pkg: Pa
     "Export reason", "Export country code", "HS Code",
   ];
 
-  const rows: (string | number)[][] = [headers];
+  // Alsendo requires:
+  //   Row 1 = notes/instructions (informational, ignored by importer)
+  //   Row 2 = column headers
+  //   Row 3+ = data rows
+  const notesRow: (string | number)[] = [
+    "!!! All text in english language !!! No lengthening/softening marks, no special characters !!! Green columns obligate to enter details !!! Maximum length for company name: 50 symbols, maximum length for address: 70 symbols",
+    "", "", "",
+    "Postal codes should not contain any symbols like (-) and etc. It should only contain numbers. If it is UK, or Ireland there can be an exception.",
+    "2 letter abbreviation (LV, LT...)",
+    "", "", "", "", "", "", "", "", "", "", "", "", "",
+    "", "", "", "", "", "",
+    "", "", "", "", "",
+    "", "", "",
+  ];
+
+  const rows: (string | number)[][] = [notesRow, headers];
 
   for (const order of orders) {
     // Build full street address (combine addr1, addr2, addr3)
